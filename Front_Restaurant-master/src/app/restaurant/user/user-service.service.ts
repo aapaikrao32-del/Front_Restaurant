@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from "@angular/common/http";
+import { HttpClient, HttpHeaders } from "@angular/common/http";
 import { environment } from "../../../environments/environment";
 import { BehaviorSubject } from 'rxjs';
 import { Router } from '@angular/router';
@@ -20,7 +20,10 @@ export class UserServiceService {
     private router: Router) { }
 
   AddBranch(branchData: object) {
-    return this.http.post(environment.API_URL + "restaurant/addBranch", branchData);
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json'
+    });
+    return this.http.post(environment.API_URL + "restaurant/addBranch", branchData, { headers });
   }
 
   addBranchData(Restaurant_Name, Restaurant_Id) {
@@ -43,7 +46,10 @@ export class UserServiceService {
       RestaurantName: RestaurantName,
       RestaurantId: RestaurantId
     };
-    this.http.post(environment.API_URL + "restaurant/getBranchList", branchData)
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json'
+    });
+    this.http.post(environment.API_URL + "restaurant/getBranchList", branchData, { headers })
       .subscribe(response => {
         let res = response;
         this.branchList = res["body"];
@@ -55,7 +61,10 @@ export class UserServiceService {
   }
 
   updateBranch(updateData: any) {
-    return this.http.put(environment.API_URL + "restaurant/updateBranch", updateData);
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json'
+    });
+    return this.http.put(environment.API_URL + "restaurant/updateBranch", updateData, { headers });
   }
 
   // userEdit(data) {
